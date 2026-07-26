@@ -2,6 +2,8 @@
 
 **A replayable evidence gate for deciding whether a computer-vision claim deserves a larger local test.**
 
+![RoadPatch overview: a reproducible evidence gate for road-damage model claims](./assets/roadpatch-project-overview.png)
+
 ## The problem
 
 A model may perform well in one country, dataset or operating condition.
