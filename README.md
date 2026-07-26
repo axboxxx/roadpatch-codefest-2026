@@ -12,6 +12,12 @@ priorities.
 
 *The `CODEFEST` band describes proposed work, not a completed GPU result.*
 
+## Project overview video
+
+Watch the short RoadPatch project overview:
+
+[RoadPatch — Test locally before you scale](https://youtu.be/0_6M8VcuckU)
+
 ## The decision
 
 A model that performs well in one country may behave differently on other
