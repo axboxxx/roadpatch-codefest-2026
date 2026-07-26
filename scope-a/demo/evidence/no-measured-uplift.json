@@ -1,0 +1,44 @@
+{
+  "audit": {
+    "byte_overlap_count": 0,
+    "leakage_detected": false,
+    "source_group_overlap_count": 0
+  },
+  "experiment_id": "roadpatch-demo-no-uplift-v1",
+  "frozen_holdout": {
+    "identity": "illustrative no-uplift holdout identity",
+    "sha256": "49627aa9d8dc8d67c6b89439b491ffb8ce3452232ed28bbca1c6878ca1e50fee"
+  },
+  "limitations": [
+    "Illustrative input for the no-uplift core path.",
+    "No operational threshold or outcome is inferred.",
+    "No NVIDIA benchmark is represented."
+  ],
+  "locality": "Illustrative locality — no uplift",
+  "metrics": {
+    "baseline": {
+      "D40_ap50": 0.2,
+      "map50": 0.3
+    },
+    "calibrated": {
+      "D40_ap50": 0.2,
+      "map50": 0.3
+    }
+  },
+  "provenance": {
+    "detector": "illustrative detector reference for core-path demonstration",
+    "evidence": "demo/evidence/no-measured-uplift.json"
+  },
+  "taxonomy_audit": {
+    "baseline_taxonomy_id": "demo-no-uplift-baseline-taxonomy",
+    "calibrated_taxonomy_id": "demo-no-uplift-calibrated-taxonomy",
+    "common_classes": [
+      "D00",
+      "D10",
+      "D40"
+    ],
+    "compatible": true,
+    "holdout_taxonomy_id": "demo-no-uplift-holdout-taxonomy",
+    "mapping_provenance": "illustrative fixed mapping for this core-path demonstration"
+  }
+}

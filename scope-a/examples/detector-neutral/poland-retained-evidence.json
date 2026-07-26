@@ -1,0 +1,152 @@
+{
+  "audit": {
+    "byte_overlap_count": 0,
+    "evidence_sources": [
+      {
+        "json_pointer": "/integrity/selected_hashes_unique",
+        "observed": true,
+        "path": "evidence/retained/poland/split-manifest.json"
+      },
+      {
+        "json_pointer": "/integrity/temporal_groups_disjoint",
+        "observed": true,
+        "path": "evidence/retained/poland/split-manifest.json"
+      },
+      {
+        "left": {
+          "json_pointer": "/records[split=train]/sha256",
+          "path": "evidence/retained/poland/split-manifest.json"
+        },
+        "observed_intersection_count": 0,
+        "right": {
+          "json_pointer": "/records[split=val]/sha256",
+          "path": "evidence/retained/poland/split-manifest.json"
+        }
+      },
+      {
+        "left": {
+          "json_pointer": "/records[split=train]/group_id",
+          "path": "evidence/retained/poland/split-manifest.json"
+        },
+        "observed_intersection_count": 0,
+        "right": {
+          "json_pointer": "/records[split=val]/group_id",
+          "path": "evidence/retained/poland/split-manifest.json"
+        }
+      },
+      {
+        "left": {
+          "json_pointer": "/records[split=train]/sha256",
+          "path": "evidence/retained/poland/split-manifest.json"
+        },
+        "observed_intersection_count": 0,
+        "right": {
+          "json_pointer": "/records[split=test]/sha256",
+          "path": "evidence/retained/poland/split-manifest.json"
+        }
+      },
+      {
+        "left": {
+          "json_pointer": "/records[split=train]/group_id",
+          "path": "evidence/retained/poland/split-manifest.json"
+        },
+        "observed_intersection_count": 0,
+        "right": {
+          "json_pointer": "/records[split=test]/group_id",
+          "path": "evidence/retained/poland/split-manifest.json"
+        }
+      },
+      {
+        "left": {
+          "json_pointer": "/records[split=val]/sha256",
+          "path": "evidence/retained/poland/split-manifest.json"
+        },
+        "observed_intersection_count": 0,
+        "right": {
+          "json_pointer": "/records[split=test]/sha256",
+          "path": "evidence/retained/poland/split-manifest.json"
+        }
+      },
+      {
+        "left": {
+          "json_pointer": "/records[split=val]/group_id",
+          "path": "evidence/retained/poland/split-manifest.json"
+        },
+        "observed_intersection_count": 0,
+        "right": {
+          "json_pointer": "/records[split=test]/group_id",
+          "path": "evidence/retained/poland/split-manifest.json"
+        }
+      }
+    ],
+    "leakage_detected": false,
+    "source_group_overlap_count": 0
+  },
+  "experiment_id": "roadpatch-retained-poland-locality-proof-v1",
+  "frozen_holdout": {
+    "identity": "exact retained manifest bytes: evidence/retained/poland/split-manifest.json",
+    "path": "evidence/retained/poland/split-manifest.json",
+    "sha256": "3bed65eb3310b031a68c08e5654158dba5baf73f96ff95e09b5b7ddeda5c0c47"
+  },
+  "limitations": [
+    "Single-seed point estimates; replication is required.",
+    "Metrics are machine-generated values extracted from retained JSON reports.",
+    "RoadPatch checks internal consistency and artifact identity within the shipped evidence pack; it does not establish that the original evaluator, labels, or report producer were truthful or correct.",
+    "Split overlap is recomputed from hashes declared in shipped manifests; the original image bytes are not re-hashed by the public candidate.",
+    "No second-machine image inference was performed; image-level correctness is not independently reverified.",
+    "No operational acceptance threshold or deployment decision is encoded.",
+    "No NVIDIA benchmark has been run."
+  ],
+  "locality": "Poland",
+  "metrics": {
+    "baseline": {
+      "D40_ap50": 0.012152,
+      "map50": 0.027886
+    },
+    "calibrated": {
+      "D40_ap50": 0.337372,
+      "map50": 0.192427
+    }
+  },
+  "provenance": {
+    "detector": "detector references retained in evidence/retained/poland/baseline-report.json#/weights and evidence/retained/poland/calibrated-report.json#/weights",
+    "evidence": "metrics: evidence/retained/poland/baseline-report.json, evidence/retained/poland/calibrated-report.json; integrity: evidence/retained/poland/split-manifest.json; locked holdout: evidence/retained/poland/split-manifest.json"
+  },
+  "schema_version": 1,
+  "source_artifacts": [
+    {
+      "path": "evidence/retained/poland/baseline-report.json",
+      "role": "baseline_metric_report",
+      "sha256": "a5349e4c10afa8fcfd315ccc8fdd5891dd6604bd1cab0e97c184c578825971a7"
+    },
+    {
+      "path": "evidence/retained/poland/calibrated-report.json",
+      "role": "calibrated_metric_report",
+      "sha256": "0742c3df7730e4702bee729c0aaaed46d4d0473ffeb3c8eebfa761be004f8bd6"
+    },
+    {
+      "path": "evidence/retained/poland/split-manifest.json",
+      "role": "locked_holdout_manifest",
+      "sha256": "3bed65eb3310b031a68c08e5654158dba5baf73f96ff95e09b5b7ddeda5c0c47"
+    }
+  ],
+  "source_paths": {
+    "baseline_metric_report": "evidence/retained/poland/baseline-report.json",
+    "calibrated_metric_report": "evidence/retained/poland/calibrated-report.json",
+    "integrity_manifest": "evidence/retained/poland/split-manifest.json",
+    "locked_holdout_manifest": "evidence/retained/poland/split-manifest.json"
+  },
+  "taxonomy_audit": {
+    "baseline_taxonomy_id": "evidence/retained/poland/baseline-report.json#/per_class",
+    "calibrated_taxonomy_id": "evidence/retained/poland/calibrated-report.json#/per_class",
+    "common_classes": [
+      "D00",
+      "D10",
+      "D20",
+      "D40"
+    ],
+    "compatible": true,
+    "holdout_taxonomy_id": "evidence/retained/poland/split-manifest.json#/category_mapping",
+    "mapping_provenance": "evidence/retained/poland/split-manifest.json#/category_mapping"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "experiment_id": "roadpatch-neutral-example-002",
+  "frozen_holdout": {
+    "identity": "retained-locality-holdout-with-overlap",
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222"
+  },
+  "locality": "Example locality",
+  "provenance": {
+    "detector": "opaque-detector-reference:example-b",
+    "evidence": "opaque-evidence-report-reference:example-b"
+  },
+  "taxonomy_audit": {
+    "baseline_taxonomy_id": "rdd-four-class-v1",
+    "calibrated_taxonomy_id": "rdd-four-class-v1",
+    "holdout_taxonomy_id": "local-compatible-subset-v1",
+    "common_classes": ["D00", "D10", "D40"],
+    "compatible": true,
+    "mapping_provenance": "opaque-taxonomy-mapping-reference:example-b"
+  },
+  "metrics": {
+    "baseline": {
+      "map50": 0.1,
+      "D40_ap50": 0.1
+    },
+    "calibrated": {
+      "map50": 0.2,
+      "D40_ap50": 0.2
+    }
+  },
+  "audit": {
+    "byte_overlap_count": 1,
+    "source_group_overlap_count": 0,
+    "leakage_detected": true
+  },
+  "limitations": [
+    "The retained evidence contains overlap.",
+    "The measured values must not be interpreted while leakage remains."
+  ]
+}

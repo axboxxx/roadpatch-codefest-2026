@@ -1,0 +1,67 @@
+# SPDX-License-Identifier: Apache-2.0
+# Proposed Day-1 smoke spec. Not executed in the current prototype.
+results_dir: /workspace/roadpatch/results/rtdetr-smoke
+
+dataset:
+  train_data_sources:
+    - image_dir: /workspace/roadpatch/nvidia/work/coco/poland/images/train
+      json_file: /workspace/roadpatch/nvidia/work/coco/poland/annotations/instances_train.json
+  val_data_sources:
+    image_dir: /workspace/roadpatch/nvidia/work/coco/poland/images/val
+    json_file: /workspace/roadpatch/nvidia/work/coco/poland/annotations/instances_val.json
+  test_data_sources:
+    image_dir: /workspace/roadpatch/nvidia/work/coco/poland/images/test
+    json_file: /workspace/roadpatch/nvidia/work/coco/poland/annotations/instances_test.json
+  num_classes: 4
+  batch_size: 2
+  workers: 4
+  remap_mscoco_category: false
+  augmentation:
+    train_spatial_size: [640, 640]
+    eval_spatial_size: [640, 640]
+    preserve_aspect_ratio: false
+
+model:
+  backbone: resnet_50
+  train_backbone: true
+  num_queries: 300
+  num_feature_levels: 3
+  return_interm_indices: [1, 2, 3]
+  frozen_fm:
+    enabled: false
+
+train:
+  pretrained_model_path: /workspace/roadpatch/models/rtdetr_warehouse_v1.0.2.pth
+  num_epochs: 1
+  checkpoint_interval: 1
+  validation_interval: 1
+  precision: fp32
+  distributed_strategy: ddp
+  activation_checkpoint: true
+  num_gpus: 1
+  gpu_ids: [0]
+  num_nodes: 1
+  seed: 20260724
+  optim:
+    optimizer: AdamW
+    lr: 0.0002
+    lr_backbone: 0.00002
+    lr_linear_proj_mult: 0.1
+    weight_decay: 0.0001
+    lr_scheduler: MultiStep
+    lr_steps: [1]
+
+evaluate:
+  checkpoint: /workspace/roadpatch/results/rtdetr-smoke/model_epoch_001.pth
+  num_gpus: 1
+  gpu_ids: [0]
+
+export:
+  checkpoint: /workspace/roadpatch/results/rtdetr-smoke/model_epoch_001.pth
+  onnx_file: /workspace/roadpatch/results/rtdetr-smoke/roadpatch-rtdetr.onnx
+  on_cpu: false
+  opset_version: 17
+  input_channel: 3
+  input_width: 640
+  input_height: 640
+  batch_size: 1

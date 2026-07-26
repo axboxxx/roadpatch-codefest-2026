@@ -1,0 +1,74 @@
+{
+  "aggregate": {
+    "map50": 0.654185,
+    "map50_95": 0.305074,
+    "precision": 0.686806,
+    "recall": 0.726509
+  },
+  "claim_boundary": "Locked official 869-image Morocco test split. Every matching source base ID was excluded from the 320-image calibration and 160-image checkpoint-selection sets. Only compatible classes are mapped. Not a deployment claim.",
+  "created_at": "2026-07-23T18:00:13.915864+00:00",
+  "dataset": "shipped retained manifest: evidence/retained/morocco/holdout-manifest.json",
+  "experiment": "RoadPatch frozen holdout evaluation",
+  "per_class": {
+    "D00": {
+      "ap50": 0.748555,
+      "map50_95": 0.299225,
+      "precision": 0.737663,
+      "recall": 0.764706
+    },
+    "D10": {
+      "ap50": 0.604334,
+      "map50_95": 0.239728,
+      "precision": 0.715616,
+      "recall": 0.64433
+    },
+    "D40": {
+      "ap50": 0.609665,
+      "map50_95": 0.376269,
+      "precision": 0.607137,
+      "recall": 0.770492
+    }
+  },
+  "roadpatch_release_provenance": {
+    "sanitised_fields": [
+      "/weights",
+      "/dataset"
+    ],
+    "source_artifact_not_distributed": true,
+    "source_artifact_sha256": "4bfbfb31ebd6958c89db63d94c758125ca49457eeb034462769314095377c4bb"
+  },
+  "runtime": {
+    "device": "mps",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "torch": "2.13.0"
+  },
+  "settings": {
+    "batch": 16,
+    "confidence": 0.1,
+    "imgsz": 512,
+    "iou": 0.45,
+    "split": "test"
+  },
+  "source_attribution": {
+    "changes": [
+      "RoadPatch created this derived JSON evidence artifact from a local evaluation or split-selection process.",
+      "Source images and annotations are not redistributed in this release.",
+      "Private local paths and model-checkpoint paths were removed or replaced with release-boundary descriptions where applicable."
+    ],
+    "contributor": "Omar El Ogri (data manager)",
+    "creator": "Youssef Aouni (data collector)",
+    "doi": "10.5281/zenodo.18208073",
+    "license": "Creative Commons Attribution 4.0 International",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://zenodo.org/records/18208073",
+    "title": "Pavdistress: A Dataset of Selected Images for the Detection and Recognition of Asphalt Pavement Distress Using Deep Learning",
+    "version": "v1"
+  },
+  "speed_ms_per_image": {
+    "inference": 1.052881,
+    "loss": 3.1e-05,
+    "postprocess": 0.965845,
+    "preprocess": 0.079443
+  },
+  "weights": "reference checkpoint excluded from public release: China+Morocco YOLO11n research checkpoint"
+}

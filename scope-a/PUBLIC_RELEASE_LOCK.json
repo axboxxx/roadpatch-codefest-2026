@@ -1,0 +1,228 @@
+{
+  "candidate": "RoadPatch-public-candidate",
+  "files": [
+    {
+      "bytes": 11358,
+      "path": "LICENSE",
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "bytes": 530,
+      "path": "NOTICE",
+      "sha256": "8765e217cdc41ad562c786913e9be5b890576339df61bf0baf63589a8013046f"
+    },
+    {
+      "bytes": 4773,
+      "path": "PUBLIC_RELEASE_INVENTORY.md",
+      "sha256": "0ac58028d77700449cd1575eb6645c089152098855788d9da350254a315a8ab8"
+    },
+    {
+      "bytes": 8340,
+      "path": "README.md",
+      "sha256": "e45782257787edc15968cd2429a2bb7bb6c8f5fe695fedc2872cbc4c91d82a4c"
+    },
+    {
+      "bytes": 3412,
+      "path": "THIRD_PARTY_NOTICES.md",
+      "sha256": "486cd33a85213a2a7f78a69807136fab4603973b302de4d33761d249699245fe"
+    },
+    {
+      "bytes": 5145,
+      "path": "artifacts/public-release/decision-cards.json",
+      "sha256": "051a597ac6e0c7ed0ec5a3fda4e08b1415ea10136c4935b8501c33383d31c9f3"
+    },
+    {
+      "bytes": 2203,
+      "path": "demo/README.md",
+      "sha256": "738078b706daefdbec84d8b960cbabc4f5e15788adf508869307e6a916b4fe32"
+    },
+    {
+      "bytes": 23872,
+      "path": "demo/build_demo.py",
+      "sha256": "621ca4dfdcc03ede57183a9885ee878adfa70470114b6993b41489bf73c84a10"
+    },
+    {
+      "bytes": 1289,
+      "path": "demo/evidence/leakage-invalid.json",
+      "sha256": "825bc86dd6b830c4bbb18cf6c0a859736cfc30ac0faf8ec11b0ac60201318d2c"
+    },
+    {
+      "bytes": 1279,
+      "path": "demo/evidence/no-measured-uplift.json",
+      "sha256": "62e608ee7fee0592d4826a0d3da3a1f12b45808a6e0a22393f935029fcf2e2b6"
+    },
+    {
+      "bytes": 25532,
+      "path": "demo/output/index.html",
+      "sha256": "5230f5e3b2e0d1c3fe7c8c56725af0570e3362132dde70c2deff67c3610461de"
+    },
+    {
+      "bytes": 2550,
+      "path": "evidence/retained/morocco/baseline-report.json",
+      "sha256": "e356a37ac4e17a911a4de89787234dccd8f68c1df01ec49fe8711b903ad322e7"
+    },
+    {
+      "bytes": 2561,
+      "path": "evidence/retained/morocco/calibrated-report.json",
+      "sha256": "ee1335b157a7f7ef70c94f4fe960a1032a45123a6e05484cabbe3077d68b0cb4"
+    },
+    {
+      "bytes": 209680,
+      "path": "evidence/retained/morocco/calibration-manifest.json",
+      "sha256": "78cdeedd8a13f2afccdc19a56e7269dd9d9316217714b6d02848fabf559044b6"
+    },
+    {
+      "bytes": 247970,
+      "path": "evidence/retained/morocco/holdout-manifest.json",
+      "sha256": "4d6457474a9bb5912a59e596c449cca0d9563cde4df5470c3eb37405f763f9f7"
+    },
+    {
+      "bytes": 2483,
+      "path": "evidence/retained/poland/baseline-report.json",
+      "sha256": "a5349e4c10afa8fcfd315ccc8fdd5891dd6604bd1cab0e97c184c578825971a7"
+    },
+    {
+      "bytes": 2462,
+      "path": "evidence/retained/poland/calibrated-report.json",
+      "sha256": "0742c3df7730e4702bee729c0aaaed46d4d0473ffeb3c8eebfa761be004f8bd6"
+    },
+    {
+      "bytes": 921358,
+      "path": "evidence/retained/poland/split-manifest.json",
+      "sha256": "3bed65eb3310b031a68c08e5654158dba5baf73f96ff95e09b5b7ddeda5c0c47"
+    },
+    {
+      "bytes": 2590,
+      "path": "examples/detector-neutral/README.md",
+      "sha256": "0e36da948f5d98cbb529a265cb1e27d3465128e29504e154eebe8261f8566e80"
+    },
+    {
+      "bytes": 1131,
+      "path": "examples/detector-neutral/leakage-invalid.json",
+      "sha256": "ae6713c4e51e2902e702b0a86bad92eb7fc3ef642744610eb741842dbba1b8c2"
+    },
+    {
+      "bytes": 1128,
+      "path": "examples/detector-neutral/measured-uplift.json",
+      "sha256": "20595fa3127c36d826a7867ef49a789ec813e6762c77966fc594ad4d1dd6cb46"
+    },
+    {
+      "bytes": 5539,
+      "path": "examples/detector-neutral/morocco-retained-evidence.json",
+      "sha256": "6d62479b15c5f2cf6774dd40abc4a0289c605ff1751cd5d4478c4e6c8cdccca4"
+    },
+    {
+      "bytes": 5859,
+      "path": "examples/detector-neutral/poland-retained-evidence.json",
+      "sha256": "a33a3f0b2c7c880c9d9a59735b3c76207981db75dea562ae6fa66382ebbd4de7"
+    },
+    {
+      "bytes": 6170,
+      "path": "nvidia/README.md",
+      "sha256": "f4ee68cbf2122888f413092049762c7462c6a1d9a552cd7e85ce35bcfb462f7f"
+    },
+    {
+      "bytes": 606,
+      "path": "nvidia/candidate-model.json",
+      "sha256": "ce9998a4217dfed2c468e8dc74990b9ceaf5dad6a56088ac3adee5ba4cde9326"
+    },
+    {
+      "bytes": 1793,
+      "path": "nvidia/commands.sh",
+      "sha256": "0d11b3ae29d9d45f5be683320f2cfd36e474cee478b28dd919d66785ffb6deff"
+    },
+    {
+      "bytes": 14169,
+      "path": "nvidia/export_coco_from_roadpatch.py",
+      "sha256": "a15c22b6f309c6ba4491af367a7a99630575475fc28280885f98a1c83dfd7bbb"
+    },
+    {
+      "bytes": 1938,
+      "path": "nvidia/rtdetr_6_25_11_smoke.yaml",
+      "sha256": "a1994a8a55ba63efa121a398c98e21ff53f507f02decb8efc8457f808e17b1e8"
+    },
+    {
+      "bytes": 2673,
+      "path": "nvidia/validate_fixed_holdout_report.py",
+      "sha256": "f98cc8d3aa42729661f98f3e0c2625401eed102c533a7461ef7adf39c26038e1"
+    },
+    {
+      "bytes": 1204,
+      "path": "nvidia/verify_candidate_weight.py",
+      "sha256": "5f17b06a0598e371a5ff7a9905fbf4a7f1cbe64d01a4ecef9ac87a5f66a42af5"
+    },
+    {
+      "bytes": 1448,
+      "path": "release/public-release-files.txt",
+      "sha256": "1ada1ac1e25fc04c13d972865d4c6e41efb67a2dca14c7d37ead1fde281834b2"
+    },
+    {
+      "bytes": 438,
+      "path": "roadpatch_core/__init__.py",
+      "sha256": "b0adbf36676fa6262fc0f5fee8ef5289a28bd1adf7c5b15c7f41694e5b901c54"
+    },
+    {
+      "bytes": 869,
+      "path": "roadpatch_core/__main__.py",
+      "sha256": "f4b1baae373c89e55d91c653e4413b3286edb00dcbcfa28b63db07175c52240a"
+    },
+    {
+      "bytes": 9005,
+      "path": "roadpatch_core/core.py",
+      "sha256": "b75c22f6aa2858212145b4c898b0d79913f5f22ad823d835519d16de63a2d793"
+    },
+    {
+      "bytes": 3227,
+      "path": "roadpatch_core/pipeline.py",
+      "sha256": "736e74f941d88a17b5e8dcb1c859149ac4882ac513ac6c640d1b5a199a0b9c67"
+    },
+    {
+      "bytes": 2671,
+      "path": "tests/test_demo.py",
+      "sha256": "a6bdb552f14e162f0b16cdee5caa94c16eee00693091a0722d705d4b7b544b88"
+    },
+    {
+      "bytes": 6745,
+      "path": "tests/test_nvidia_day1.py",
+      "sha256": "32cb5379b53cfde12d9914869cc92e89dbbf9576c39b04fa71a6b4d93d455644"
+    },
+    {
+      "bytes": 12954,
+      "path": "tests/test_retained_evidence_bridge.py",
+      "sha256": "ef10c1e6aa6e869d22d074765a509707175aeef313e98b07760e39c7a9952fc2"
+    },
+    {
+      "bytes": 4337,
+      "path": "tests/test_retained_pipeline.py",
+      "sha256": "0ff76fad9a4e426647d30fa7c6b23c3ea099f71bba386d2c4fb52095fdc9db73"
+    },
+    {
+      "bytes": 3084,
+      "path": "tests/test_submission_cli.py",
+      "sha256": "9deaf703a45e0798e2fc878761e44ea98ddc5c5046dfcf03f2a4461c37df43d7"
+    },
+    {
+      "bytes": 6354,
+      "path": "tests/test_submission_core.py",
+      "sha256": "6b7d5dbab0e610eeaa8b3dacbf48275091ac4c7775ba33ee1f52238a51f966d0"
+    },
+    {
+      "bytes": 18207,
+      "path": "tests/test_submission_properties.py",
+      "sha256": "8ad41e917eb5f335b57ab34992389aae97c317451a0fd7ca0526a1dbc1f01453"
+    },
+    {
+      "bytes": 25397,
+      "path": "tools/build_neutral_evidence.py",
+      "sha256": "4ed101e22db0a030cc378f6b3329b93c7761a78f1902271b7509d9c78590e287"
+    },
+    {
+      "bytes": 10249,
+      "path": "tools/verify_public_release.py",
+      "sha256": "7e69ddd5a82e75b592be6d6ece22c3d35dc835faa82cf9ef6744fce632dea77e"
+    }
+  ],
+  "product": "RoadPatch",
+  "schema_version": 1,
+  "trust_boundary": "The lock detects differences against these recorded bytes. Use the separately reported archive SHA-256 as the external pin."
+}

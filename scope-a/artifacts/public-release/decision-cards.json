@@ -1,0 +1,121 @@
+{
+  "decision_cards": [
+    {
+      "audit": {
+        "byte_overlap_count": 0,
+        "leakage_detected": false,
+        "source_group_overlap_count": 0
+      },
+      "category": "Locality Evaluation System for Open Road-Damage Models",
+      "deployment_authority": false,
+      "evidence_sha256": "a33a3f0b2c7c880c9d9a59735b3c76207981db75dea562ae6fa66382ebbd4de7",
+      "limitations": [
+        "Single-seed point estimates; replication is required.",
+        "Metrics are machine-generated values extracted from retained JSON reports.",
+        "RoadPatch checks internal consistency and artifact identity within the shipped evidence pack; it does not establish that the original evaluator, labels, or report producer were truthful or correct.",
+        "Split overlap is recomputed from hashes declared in shipped manifests; the original image bytes are not re-hashed by the public candidate.",
+        "No second-machine image inference was performed; image-level correctness is not independently reverified.",
+        "No operational acceptance threshold or deployment decision is encoded.",
+        "No NVIDIA benchmark has been run."
+      ],
+      "locality": "Poland",
+      "metrics": {
+        "baseline": {
+          "D40_ap50": 0.012152,
+          "map50": 0.027886
+        },
+        "calibrated": {
+          "D40_ap50": 0.337372,
+          "map50": 0.192427
+        }
+      },
+      "product": "RoadPatch",
+      "reasons": [
+        "calibrated map50 is strictly greater than baseline map50",
+        "available D40 evidence does not regress",
+        "the observation describes this run and requires replication"
+      ],
+      "schema_version": 1,
+      "source_artifacts": [
+        {
+          "path": "evidence/retained/poland/baseline-report.json",
+          "role": "baseline_metric_report",
+          "sha256": "a5349e4c10afa8fcfd315ccc8fdd5891dd6604bd1cab0e97c184c578825971a7"
+        },
+        {
+          "path": "evidence/retained/poland/calibrated-report.json",
+          "role": "calibrated_metric_report",
+          "sha256": "0742c3df7730e4702bee729c0aaaed46d4d0473ffeb3c8eebfa761be004f8bd6"
+        },
+        {
+          "path": "evidence/retained/poland/split-manifest.json",
+          "role": "locked_holdout_manifest",
+          "sha256": "3bed65eb3310b031a68c08e5654158dba5baf73f96ff95e09b5b7ddeda5c0c47"
+        }
+      ],
+      "state": "MEASURED_LOCAL_UPLIFT_REPLICATION_REQUIRED",
+      "taxonomy_compatible": true
+    },
+    {
+      "audit": {
+        "byte_overlap_count": 0,
+        "leakage_detected": false,
+        "source_group_overlap_count": 0
+      },
+      "category": "Locality Evaluation System for Open Road-Damage Models",
+      "deployment_authority": false,
+      "evidence_sha256": "6d62479b15c5f2cf6774dd40abc4a0289c605ff1751cd5d4478c4e6c8cdccca4",
+      "limitations": [
+        "Single-seed point estimates; replication is required.",
+        "Metrics are machine-generated values extracted from retained JSON reports.",
+        "RoadPatch checks internal consistency and artifact identity within the shipped evidence pack; it does not establish that the original evaluator, labels, or report producer were truthful or correct.",
+        "Split overlap is recomputed from hashes declared in shipped manifests; the original image bytes are not re-hashed by the public candidate.",
+        "No second-machine image inference was performed; image-level correctness is not independently reverified.",
+        "No operational acceptance threshold or deployment decision is encoded.",
+        "No NVIDIA benchmark has been run."
+      ],
+      "locality": "Morocco",
+      "metrics": {
+        "baseline": {
+          "D40_ap50": 0.0,
+          "map50": 0.071017
+        },
+        "calibrated": {
+          "D40_ap50": 0.609665,
+          "map50": 0.654185
+        }
+      },
+      "product": "RoadPatch",
+      "reasons": [
+        "calibrated map50 is strictly greater than baseline map50",
+        "available D40 evidence does not regress",
+        "the observation describes this run and requires replication"
+      ],
+      "schema_version": 1,
+      "source_artifacts": [
+        {
+          "path": "evidence/retained/morocco/baseline-report.json",
+          "role": "baseline_metric_report",
+          "sha256": "e356a37ac4e17a911a4de89787234dccd8f68c1df01ec49fe8711b903ad322e7"
+        },
+        {
+          "path": "evidence/retained/morocco/calibrated-report.json",
+          "role": "calibrated_metric_report",
+          "sha256": "ee1335b157a7f7ef70c94f4fe960a1032a45123a6e05484cabbe3077d68b0cb4"
+        },
+        {
+          "path": "evidence/retained/morocco/holdout-manifest.json",
+          "role": "locked_holdout_manifest",
+          "sha256": "4d6457474a9bb5912a59e596c449cca0d9563cde4df5470c3eb37405f763f9f7"
+        },
+        {
+          "path": "evidence/retained/morocco/calibration-manifest.json",
+          "role": "integrity_manifest",
+          "sha256": "78cdeedd8a13f2afccdc19a56e7269dd9d9316217714b6d02848fabf559044b6"
+        }
+      ],
+      "state": "MEASURED_LOCAL_UPLIFT_REPLICATION_REQUIRED",
+      "taxonomy_compatible": true
+    }
+  ]
+}

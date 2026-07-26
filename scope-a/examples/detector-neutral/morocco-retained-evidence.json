@@ -1,0 +1,137 @@
+{
+  "audit": {
+    "byte_overlap_count": 0,
+    "evidence_sources": [
+      {
+        "json_pointer": "/integrity/unique_selected_hashes",
+        "observed": 480,
+        "path": "evidence/retained/morocco/calibration-manifest.json"
+      },
+      {
+        "json_pointer": "/integrity/selected_records",
+        "observed": 480,
+        "path": "evidence/retained/morocco/calibration-manifest.json"
+      },
+      {
+        "json_pointer": "/unique_image_hashes",
+        "observed": 869,
+        "path": "evidence/retained/morocco/holdout-manifest.json"
+      },
+      {
+        "json_pointer": "/image_count",
+        "observed": 869,
+        "path": "evidence/retained/morocco/holdout-manifest.json"
+      },
+      {
+        "left": {
+          "json_pointer": "/records[split=train|val]/sha256",
+          "path": "evidence/retained/morocco/calibration-manifest.json"
+        },
+        "observed_intersection_count": 0,
+        "right": {
+          "json_pointer": "/records/image_sha256",
+          "path": "evidence/retained/morocco/holdout-manifest.json"
+        }
+      },
+      {
+        "left": {
+          "json_pointer": "/records[split=train|val]/group_id",
+          "path": "evidence/retained/morocco/calibration-manifest.json"
+        },
+        "observed_intersection_count": 0,
+        "right": {
+          "json_pointer": "/records/filename (normalized group ID)",
+          "path": "evidence/retained/morocco/holdout-manifest.json"
+        }
+      },
+      {
+        "json_pointer": "/integrity/train_val_group_overlap",
+        "observed": 0,
+        "path": "evidence/retained/morocco/calibration-manifest.json"
+      },
+      {
+        "json_pointer": "/integrity/train_test_group_overlap",
+        "observed": 0,
+        "path": "evidence/retained/morocco/calibration-manifest.json"
+      },
+      {
+        "json_pointer": "/integrity/val_test_group_overlap",
+        "observed": 0,
+        "path": "evidence/retained/morocco/calibration-manifest.json"
+      }
+    ],
+    "leakage_detected": false,
+    "source_group_overlap_count": 0
+  },
+  "experiment_id": "roadpatch-retained-morocco-locality-proof-v1",
+  "frozen_holdout": {
+    "identity": "exact retained manifest bytes: evidence/retained/morocco/holdout-manifest.json",
+    "path": "evidence/retained/morocco/holdout-manifest.json",
+    "sha256": "4d6457474a9bb5912a59e596c449cca0d9563cde4df5470c3eb37405f763f9f7"
+  },
+  "limitations": [
+    "Single-seed point estimates; replication is required.",
+    "Metrics are machine-generated values extracted from retained JSON reports.",
+    "RoadPatch checks internal consistency and artifact identity within the shipped evidence pack; it does not establish that the original evaluator, labels, or report producer were truthful or correct.",
+    "Split overlap is recomputed from hashes declared in shipped manifests; the original image bytes are not re-hashed by the public candidate.",
+    "No second-machine image inference was performed; image-level correctness is not independently reverified.",
+    "No operational acceptance threshold or deployment decision is encoded.",
+    "No NVIDIA benchmark has been run."
+  ],
+  "locality": "Morocco",
+  "metrics": {
+    "baseline": {
+      "D40_ap50": 0.0,
+      "map50": 0.071017
+    },
+    "calibrated": {
+      "D40_ap50": 0.609665,
+      "map50": 0.654185
+    }
+  },
+  "provenance": {
+    "detector": "detector references retained in evidence/retained/morocco/baseline-report.json#/weights and evidence/retained/morocco/calibrated-report.json#/weights",
+    "evidence": "metrics: evidence/retained/morocco/baseline-report.json, evidence/retained/morocco/calibrated-report.json; integrity: evidence/retained/morocco/calibration-manifest.json; locked holdout: evidence/retained/morocco/holdout-manifest.json"
+  },
+  "schema_version": 1,
+  "source_artifacts": [
+    {
+      "path": "evidence/retained/morocco/baseline-report.json",
+      "role": "baseline_metric_report",
+      "sha256": "e356a37ac4e17a911a4de89787234dccd8f68c1df01ec49fe8711b903ad322e7"
+    },
+    {
+      "path": "evidence/retained/morocco/calibrated-report.json",
+      "role": "calibrated_metric_report",
+      "sha256": "ee1335b157a7f7ef70c94f4fe960a1032a45123a6e05484cabbe3077d68b0cb4"
+    },
+    {
+      "path": "evidence/retained/morocco/holdout-manifest.json",
+      "role": "locked_holdout_manifest",
+      "sha256": "4d6457474a9bb5912a59e596c449cca0d9563cde4df5470c3eb37405f763f9f7"
+    },
+    {
+      "path": "evidence/retained/morocco/calibration-manifest.json",
+      "role": "integrity_manifest",
+      "sha256": "78cdeedd8a13f2afccdc19a56e7269dd9d9316217714b6d02848fabf559044b6"
+    }
+  ],
+  "source_paths": {
+    "baseline_metric_report": "evidence/retained/morocco/baseline-report.json",
+    "calibrated_metric_report": "evidence/retained/morocco/calibrated-report.json",
+    "integrity_manifest": "evidence/retained/morocco/calibration-manifest.json",
+    "locked_holdout_manifest": "evidence/retained/morocco/holdout-manifest.json"
+  },
+  "taxonomy_audit": {
+    "baseline_taxonomy_id": "evidence/retained/morocco/baseline-report.json#/per_class",
+    "calibrated_taxonomy_id": "evidence/retained/morocco/calibrated-report.json#/per_class",
+    "common_classes": [
+      "D00",
+      "D10",
+      "D40"
+    ],
+    "compatible": true,
+    "holdout_taxonomy_id": "evidence/retained/morocco/holdout-manifest.json#/mapping",
+    "mapping_provenance": "evidence/retained/morocco/calibration-manifest.json#/mapping; evidence/retained/morocco/holdout-manifest.json#/mapping"
+  }
+}

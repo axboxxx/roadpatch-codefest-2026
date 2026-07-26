@@ -1,0 +1,79 @@
+{
+  "aggregate": {
+    "map50": 0.192427,
+    "map50_95": 0.081143,
+    "precision": 0.316612,
+    "recall": 0.306368
+  },
+  "claim_boundary": "Locked 480-image Poland temporal-group blind test; absent from training and checkpoint selection. Not a deployment claim.",
+  "created_at": "2026-07-23T17:35:06.689691+00:00",
+  "dataset": "shipped retained manifest: evidence/retained/poland/split-manifest.json",
+  "experiment": "RoadPatch frozen holdout evaluation",
+  "per_class": {
+    "D00": {
+      "ap50": 0.242871,
+      "map50_95": 0.125843,
+      "precision": 0.283969,
+      "recall": 0.390756
+    },
+    "D10": {
+      "ap50": 0.036867,
+      "map50_95": 0.00858,
+      "precision": 0.218978,
+      "recall": 0.094044
+    },
+    "D20": {
+      "ap50": 0.152598,
+      "map50_95": 0.054055,
+      "precision": 0.232119,
+      "recall": 0.301226
+    },
+    "D40": {
+      "ap50": 0.337372,
+      "map50_95": 0.136093,
+      "precision": 0.531381,
+      "recall": 0.439446
+    }
+  },
+  "roadpatch_release_provenance": {
+    "sanitised_fields": [
+      "/weights",
+      "/dataset"
+    ],
+    "source_artifact_not_distributed": true,
+    "source_artifact_sha256": "85e9aff339b2dad7bd6e96bf1375e34ebfa1ba427a4dceab97e8c9948741d29b"
+  },
+  "runtime": {
+    "device": "cpu",
+    "platform": "macOS-26.5.1-arm64-arm-64bit-Mach-O",
+    "torch": "2.13.0"
+  },
+  "settings": {
+    "batch": 16,
+    "confidence": 0.1,
+    "imgsz": 512,
+    "iou": 0.45,
+    "split": "test"
+  },
+  "source_attribution": {
+    "changes": [
+      "RoadPatch created this derived JSON evidence artifact from a local evaluation or split-selection process.",
+      "Source images and annotations are not redistributed in this release.",
+      "Private local paths and model-checkpoint paths were removed or replaced with release-boundary descriptions where applicable."
+    ],
+    "creator": "Pawe\u0142 Tomi\u0142o",
+    "doi": "10.17632/snyyfknw56.1",
+    "license": "Creative Commons Attribution 4.0 International",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://data.mendeley.com/datasets/snyyfknw56/1",
+    "title": "CoCG Road Condition - Detection Dataset (CoCGRCDD)",
+    "version": "1"
+  },
+  "speed_ms_per_image": {
+    "inference": 48.914789,
+    "loss": 2.3e-05,
+    "postprocess": 0.065955,
+    "preprocess": 0.061198
+  },
+  "weights": "reference checkpoint excluded from public release: China+Poland YOLO11n research checkpoint"
+}

@@ -1,0 +1,11 @@
+RoadPatch
+Copyright 2026 RoadPatch contributors
+
+The Apache License, Version 2.0 applies only to original RoadPatch works
+explicitly identified as Apache-2.0 files in PUBLIC_RELEASE_INVENTORY.md.
+It does not relicense third-party material or dataset-derived rights.
+
+This distribution contains derived JSON evidence that references the
+CoCGRCDD and Pavdistress datasets. Their attribution, modification notices,
+and separate Creative Commons terms are recorded in THIRD_PARTY_NOTICES.md
+and embedded in the shipped evidence JSON.

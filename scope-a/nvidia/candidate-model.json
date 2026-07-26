@@ -1,0 +1,13 @@
+{
+  "architecture": "NVIDIA TAO RT-DETR with ResNet-50 backbone",
+  "downloaded": false,
+  "governing_terms": "NVIDIA Open Model License",
+  "model_card": "https://catalog.ngc.nvidia.com/orgs/nvidia/tao/models/rtdetr_2d_warehouse/-/version-history",
+  "ngc_model": "nvidia/tao/rtdetr_2d_warehouse",
+  "required_tao_version": ">=6.25.11",
+  "road_domain_suitability_verified": false,
+  "sha256": "745f42d0378f915f27c00baca86d788de995475af990aac370340c235bee6377",
+  "status": "PROPOSED_DAY1_INPUT_NOT_A_CURRENT_RESULT",
+  "version": "trainable_rn50_v1.0.2",
+  "weight_file": "rtdetr_warehouse_v1.0.2.pth"
+}
