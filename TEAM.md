@@ -2,25 +2,24 @@
 
 ## Why this team
 
-RoadPatch asks one simple question:
+RoadPatch is a three-person UK-based team combining:
 
-**Does this AI claim deserve a larger local test?**
+- product and evidence design;
+- AI, GPU, data-platform, and enterprise architecture;
+- public-sector, telecom, cybersecurity, and technical-evaluation experience.
 
-The current release already makes the evidence replayable.
+That mix is unusually complementary for one bounded Codefest objective:
+connect an inspectable evidence gate to a real open-model GPU experiment
+without overstating what the result can authorise.
 
-The Codefest goal is to connect that evidence gate to a real open-model evaluation on NVIDIA GPU infrastructure.
+The current frozen artifact should not be read as a joint three-person build.
+Alex led the RoadPatch definition, evidence framing, release governance, and
+public wrapper. The roles below describe how the team aims to complete and
+challenge the proposed Codefest experiment.
 
-Our team brings three different strengths:
+## Team overview
 
-- commercial and product judgement;
-- AI, data and platform architecture;
-- public-sector, telecom and security evaluation.
-
-Together, we can move RoadPatch from a credible evidence package to a stronger live evaluation system.
-
-## Team contacts
-
-| Name | Role | Organisation | Location |
+| Name | Focus | Organisation | Location |
 |---|---|---|---|
 | Alex Wong | Product and Evidence Lead | Nobody Is Limited | United Kingdom |
 | D Cai | AI, GPU and Platform Architecture | Dragon BB Studios (Creative Authoring) | United Kingdom |
@@ -28,94 +27,85 @@ Together, we can move RoadPatch from a credible evidence package to a stronger l
 
 ## Alex Wong — Product and Evidence Lead
 
-Alex has more than 20 years of commercial operating experience across Asia Pacific.
+Alex has more than 20 years of commercial operating experience across Asia
+Pacific. He has led country businesses, P&L, market transformation, partner
+networks, and cross-border teams. He is now building practical AI products and
+operator workflows through his solo company, Nobody Is Limited.
 
-He has led country businesses, P&L, market transformation, partner networks and cross-border teams.
+For RoadPatch, Alex leads product definition, evidence framing, release
+governance, and public-sector use-case design.
 
-He is now building practical AI products and operator workflows through Nobody Is Limited.
+If selected, Alex would keep the technical experiment focused on one question:
 
-For RoadPatch, Alex leads the product direction, evidence boundaries and public-sector use case.
+> **Does the preserved evidence support a larger local replication study?**
 
-During Codefest, he will coordinate the team and keep the work focused on one decision:
-
-**Is the evidence strong enough to justify a larger local study?**
+He would maintain the claim and release boundaries and communicate the result
+to selectors and potential public-sector users.
 
 ## D Cai — AI, GPU and Platform Architecture
 
-Cai brings more than 25 years of experience in AI, data platforms, enterprise architecture and digital transformation.
+Cai brings more than 25 years of experience across AI, data platforms,
+enterprise architecture, distributed systems, digital transformation, and GPU
+infrastructure. He has led major technical programmes and built AI and data
+teams. His PhD research spans AI, 6G, satellite systems, and cybersecurity.
 
-He has led large technical programmes, built AI and data teams, and worked with distributed systems, open-source platforms and GPU infrastructure.
+For RoadPatch, Cai brings the architecture needed to move beyond the current
+CPU-only evidence path.
 
-He is also a PhD researcher working across AI, 6G, satellite communications and cybersecurity.
-
-For RoadPatch, Cai brings the architecture needed to move beyond the current CPU-only evidence path.
-
-During Codefest, he will help develop the real NVIDIA GPU execution path and connect model outputs to the RoadPatch evidence gate.
-
-The goal is not only to make a model run.
-
-The goal is to make the evaluation repeatable, inspectable and ready to grow.
+If selected, Cai would focus on helping to select and validate the GPU
+workflow, preserve the technical run, and connect model outputs to the
+RoadPatch evidence contract. This does not make 6G, satellite, or NTN a current
+RoadPatch capability.
 
 ## Fardan F — Public-Sector, Telecom and Security Evaluation
 
-Fardan brings nearly two decades of experience in telecommunications, cybersecurity and technical consulting.
+Fardan brings nearly two decades of telecommunications, cybersecurity, and
+public-sector consulting experience. He has worked with government agencies,
+mobile network operators, research institutions, and defence organisations.
+His work includes national technology roadmaps, telecom security, spectrum
+policy, open-source cellular systems, and secure communications. He is also a
+PhD researcher in secure future networks at the University of Surrey.
 
-He has worked with government agencies, mobile network operators, research institutions and defence organisations.
+For RoadPatch, Fardan brings the perspective of a technical evaluator working
+in public-sector and regulated environments.
 
-His work includes national technology roadmaps, telecom security, spectrum policy, open-source cellular systems and secure communications.
+If selected, Fardan would focus on challenging the operating context, security
+assumptions, public-sector relevance, and evidence requirements of the
+experiment. His review question would be:
 
-He is also a PhD researcher in secure future networks at the University of Surrey.
+> **Would a technical reviewer trust this evidence enough to investigate
+> further?**
 
-For RoadPatch, Fardan brings the perspective of a technical evaluator working in public-sector and regulated environments.
+## Relevant combined skills
 
-During Codefest, he will challenge the evidence, security assumptions and real-world relevance of the evaluation.
+The team's relevant skills include Python, shell scripting, Git, JSON evidence
+pipelines, deterministic verification, SHA-256 integrity checks, reproducible
+AI evaluation workflows, NVIDIA GPU experiment design, enterprise
+architecture, product strategy, and public-sector evidence review.
 
-He will help answer a second question:
+These are team capabilities, not claims that every member performed every part
+of the current release.
 
-**Would a technical reviewer trust this evidence enough to investigate further?**
+## What exists and what Codefest would test
 
-## What already exists
+RoadPatch already has a frozen two-locality evidence gate, explicit rules, 56
+passing tests, one deterministic Decision Card output file containing Poland
+and Morocco cards, and replay in recorded macOS ARM and Ubuntu x86_64 Docker
+environments.
 
-RoadPatch is not starting from a blank concept.
+The Codefest objective is not simply to make a model run. The team aims to
+select and licence-check a suitable road-damage model, execute a bounded
+NVIDIA-backed experiment, preserve its model/data/environment/output
+identities, complete the missing output adapter, and test repeatability.
 
-It already has:
-
-- a frozen Scope-A release;
-- explicit evidence and decision rules;
-- two retained regional cases;
-- a replayable Decision Card;
-- 56 passing tests;
-- successful reproduction on macOS ARM and Ubuntu x86_64 Docker.
-
-The current Scope-A path does not run model inference.
-
-That is the next step.
-
-## What Codefest unlocks
-
-The Codefest target is simple:
-
-**Run the prepared NVIDIA TAO RT-DETR evaluation path on a real NVIDIA GPU and pass the preserved outputs through the same RoadPatch evidence gate.**
-
-With NVIDIA mentors and infrastructure, the team can test:
-
-- real GPU model execution;
-- repeatability across runs;
-- performance across regions;
-- model and data provenance;
-- clearer evidence for public-sector reviewers;
-- a stronger technical demonstration.
-
-The team already has the product question, evidence contract and release discipline.
-
-Codefest adds the compute, technical guidance and experiment environment needed to test the next layer.
+If no suitable licence-cleared and technically compatible model can be
+selected, the road-damage performance branch stops. Any plumbing-only smoke
+test would be reported as such.
 
 ## Longer-term direction
 
-RoadPatch could support suppliers, public authorities and assurance teams comparing computer-vision claims across regions and operating conditions.
-
-It would not set road-repair priorities, automate procurement or certify deployment safety.
-
-It would make the evidence easier to inspect, challenge and reproduce.
-
-If the Codefest experiment validates the approach, RoadPatch could grow into an open, supplier-neutral evidence protocol for deciding when an AI claim deserves a larger local trial.
+If the experiment validates the approach, RoadPatch could become a portable
+evidence protocol for locality-sensitive model claims. It would not prioritise
+road repairs, automate procurement, approve deployment, or certify safety. It
+would help reviewers inspect, challenge, and reproduce the evidence used to
+decide whether a larger local trial is justified.

@@ -1,11 +1,19 @@
-RoadPatch
-Copyright 2026 RoadPatch contributors
+RoadPatch Public Wrapper
+Copyright 2026 Nobody Is Limited
 
-The Apache License, Version 2.0 applies only to original RoadPatch works
-explicitly identified as Apache-2.0 files in PUBLIC_RELEASE_INVENTORY.md.
-It does not relicense third-party material or dataset-derived rights.
+The Apache License, Version 2.0 applies to RoadPatch wrapper works identified in
+PUBLIC_RELEASE_INVENTORY.md, solely to the extent that the applicable rights are
+owned or controlled by Nobody Is Limited. The root LICENSE file contains the
+full Apache-2.0 text.
 
-This distribution contains derived JSON evidence that references the
-CoCGRCDD and Pavdistress datasets. Their attribution, modification notices,
-and separate Creative Commons terms are recorded in THIRD_PARTY_NOTICES.md
-and embedded in the shipped evidence JSON.
+The frozen Scope-A candidate is governed separately by
+scope-a/PUBLIC_RELEASE_INVENTORY.md and its accompanying notices. The exact
+release archive and checksum manifest under release/ retain that frozen
+boundary.
+
+Dataset-derived facts, model and toolkit references, licence names,
+attributions, and other third-party material retain their own rights and
+obligations. See THIRD_PARTY_NOTICES.md and the notices inside scope-a/.
+
+Nothing in this NOTICE changes the Apache License or relicenses third-party
+material.

@@ -1,104 +1,98 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 
-# RoadPatch frozen public-release inventory
+# Public Wrapper Inventory
 
-**Candidate date:** 24 July 2026  
-**Release route:** Detector-neutral Route B candidate  
-**Publication status:** Built candidate; not yet publicly hosted or submitted
+This document classifies the top-level RoadPatch repository wrapper.
 
-## Owner authorisation boundary
+**This file is not the Scope-A locked-file allowlist.** The frozen candidate is
+governed by
+[`scope-a/PUBLIC_RELEASE_INVENTORY.md`](scope-a/PUBLIC_RELEASE_INVENTORY.md)
+and the exact release archive is independently pinned by its published
+SHA-256.
 
-The owner authorised the files explicitly listed as original RoadPatch works in
-this frozen inventory for release under the Apache License, Version 2.0, solely
-to the extent that the owner owns or controls the applicable rights.
+## Nobody Is Limited authorisation boundary
 
-The authorisation covers original detector-neutral RoadPatch source code and
-original project documentation in this inventory. It does not cover
-Ultralytics code or documentation, YOLO or fine-tuned weights, AGPL-dependent
-research scripts, raw images, third-party materials, dataset-derived materials
-retaining separate licence obligations, or any file authored or co-authored by
-another human unless that contributor separately approves.
+Nobody Is Limited authorised the original RoadPatch wrapper files identified
+below for release under the Apache License, Version 2.0, solely to the extent
+that Nobody Is Limited owns or controls the applicable rights.
 
-## Exact machine-readable inventory
+This authorisation does not apply to raw datasets, annotations, model weights,
+third-party software, licence texts, dataset-derived material retaining
+separate obligations, or any material owned or controlled by another person.
 
-`release/public-release-files.txt` is the sole source allowlist. The release
-builder copies every listed path and no unlisted path, then creates
-`PUBLIC_RELEASE_LOCK.json` inside the candidate with each file's byte count and
-SHA-256. The separately reported ZIP SHA-256 is the external pin; a lock edited
-together with its files is not an independent signature.
+## Nobody Is Limited-controlled wrapper works
 
-## Original RoadPatch works under Apache-2.0
+Subject to the authorisation boundary above:
 
-Subject to the owner authorisation boundary above, these listed file groups are
-classified as original RoadPatch works:
+- `README.md`
+- `TEAM.md`
+- `VERIFICATION.md`
+- `.gitignore`
+- `NOTICE`
+- `PUBLIC_RELEASE_INVENTORY.md`
+- `THIRD_PARTY_NOTICES.md` as a Nobody Is Limited-controlled wrapper document
+  containing third-party names, licence facts, links, and attributions that
+  remain subject to their underlying rights
+- `assets/roadpatch-project-overview.png`, generated specifically for RoadPatch
+  using an AI image-generation tool; no third-party icon pack, template, or
+  supplied visual asset was intentionally used
 
-- `README.md`, `NOTICE`, `THIRD_PARTY_NOTICES.md`, and this inventory;
-- `roadpatch_core/*.py`;
-- `tools/build_neutral_evidence.py` and
-  `tools/verify_public_release.py`;
-- `demo/build_demo.py`, `demo/README.md`, and the generated offline HTML;
-- the illustrative JSON scenarios under `demo/evidence/` and
-  `examples/detector-neutral/`;
-- `examples/detector-neutral/README.md`;
-- the seven public tests listed in the machine-readable inventory;
-- the proposed, not-yet-run files under `nvidia/`;
-- `release/public-release-files.txt`.
+The infographic is included under Apache-2.0 only to the extent that applicable
+rights are owned or controlled by Nobody Is Limited. No claim is made about
+complete knowledge of the image-generation model's training sources.
 
-`LICENSE` is the unmodified official Apache License, Version 2.0 text. It is
-included as the applicable licence text, not claimed as an original RoadPatch
-work.
+## Standard licence text
 
-## Dataset-derived files with separate obligations
+`LICENSE` is the unmodified Apache License, Version 2.0 text. It is included as
+the applicable licence text and is not claimed as original RoadPatch content.
 
-These files contain facts or metadata derived from CC BY 4.0 datasets. The
-Apache licence applies only to original RoadPatch expression and code; it does
-not remove or replace the source attribution and licence obligations:
+## Frozen Scope A
 
-- all JSON files under `evidence/retained/poland/`;
-- all JSON files under `evidence/retained/morocco/`;
-- `examples/detector-neutral/poland-retained-evidence.json`;
-- `examples/detector-neutral/morocco-retained-evidence.json`;
-- `artifacts/public-release/decision-cards.json`;
-- the dataset-derived values embedded in `demo/output/index.html`.
+Everything under `scope-a/` remains governed by:
 
-Every source report/manifest embeds its dataset title, creator, version, DOI,
-licence link, and change notice. `THIRD_PARTY_NOTICES.md` repeats the
-attribution at release level. No source image or annotation is distributed.
+- `scope-a/PUBLIC_RELEASE_INVENTORY.md`
+- `scope-a/PUBLIC_RELEASE_LOCK.json`
+- `scope-a/NOTICE`
+- `scope-a/THIRD_PARTY_NOTICES.md`
+- `scope-a/LICENSE`
 
-## Generated files
+The wrapper does not expand or replace that boundary.
 
-- `demo/output/index.html` is a deterministic build from the listed demo source
-  and evidence.
-- `examples/detector-neutral/*-retained-evidence.json` are deterministic builds
-  from the listed retained reports/manifests.
-- `artifacts/public-release/decision-cards.json` is a deterministic build from
-  the official retained-evidence pipeline.
-- `PUBLIC_RELEASE_LOCK.json` is generated only inside the built candidate and
-  therefore is not a source-allowlist entry.
+## Exact release assets
 
-## Exact exclusions
+The `release/` directory contains:
 
-The candidate excludes every path not listed in
-`release/public-release-files.txt`, including:
+- `RoadPatch-public-candidate-clean.zip`
+- `SHA256SUMS-candidate.txt`
 
-- all `src/` detector-training, evaluation, and research scripts;
-- all Ultralytics code/documentation and downloaded packages;
-- `yolo11n.pt`, all `.pt`, `.pth`, `.onnx`, TensorRT engine/plan files, and all
-  other model weights;
-- `data/`, raw images, annotations, converted labels, and source archives;
-- `runs/`, research reports, plots, visual-audit media, and video media;
-- virtual environments, caches, bytecode, local configuration, and private
-  paths;
-- internal strategy, application, market, review, release-decision, and owner
-  records not expressly listed;
-- the internal public-evidence preparation script, whose inputs include
-  excluded raw research artifacts;
-- files authored or co-authored by another human unless separately approved.
+The verified ZIP identity is:
 
-## Remaining human gates
+```text
+Bytes: 305415
+SHA-256:
+de52cd619e3f8f072920f542c04c615912242db24e54beba1bf7779cd52cb945
+```
 
-This inventory closes only the technical file boundary. Team eligibility,
-other-human contributor confirmation if any is later identified, public
-hosting, external link checks, communications approval, and the final portal
-decision remain open human gates. No release verifier can supply those
-decisions.
+The verified release tag is:
+
+<https://github.com/axboxxx/roadpatch-codefest-2026/releases/tag/scope-a-v0.1>
+
+Editing the wrapper does not change the frozen archive, its checksum manifest,
+or the release tag.
+
+## Third-party and derived material
+
+Dataset titles, creator names, model and toolkit references, licence names,
+links, and factual attributions remain subject to their underlying rights and
+terms.
+
+The Apache-2.0 licence for Nobody Is Limited-controlled wrapper expression does
+not:
+
+- relicense CoCGRCDD or Pavdistress material;
+- relicense NVIDIA models, checkpoints, toolkit material, or documentation;
+- cover excluded raw images, annotations, weights, packages, or earlier
+  research paths;
+- override the more specific notices and inventory inside `scope-a/`.
+
+See [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

@@ -1,38 +1,24 @@
-# RoadPatch third-party notices
+# RoadPatch Public Wrapper — Third-Party Notices
 
-This file applies to the frozen public RoadPatch candidate. It identifies
-material with rights or attribution obligations that are separate from the
-Apache License, Version 2.0 covering original RoadPatch works.
+This document applies to the top-level public wrapper. It records third-party
+references and rights boundaries without changing their underlying terms.
 
-## CoCG Road Condition - Detection Dataset (CoCGRCDD)
+The frozen Scope-A candidate has its own detailed notices:
+
+[scope-a/THIRD_PARTY_NOTICES.md](scope-a/THIRD_PARTY_NOTICES.md)
+
+## Road-damage datasets
+
+### CoCG Road Condition - Detection Dataset (CoCGRCDD)
 
 - Creator: Paweł Tomiło
 - Institution: Politechnika Lubelska
 - Version: 1
-- Published: 1 October 2024
 - DOI: `10.17632/snyyfknw56.1`
 - Source: <https://data.mendeley.com/datasets/snyyfknw56/1>
 - Source licence: Creative Commons Attribution 4.0 International
-- Licence text: <https://creativecommons.org/licenses/by/4.0/>
 
-RoadPatch distributes no CoCGRCDD source images or annotations. The public
-candidate includes derived Poland JSON reports and a split manifest containing
-dataset identifiers, selected filenames or group identifiers, hashes, class
-mapping, split assignments, metrics, and audit facts.
-
-Changes: RoadPatch selected and grouped records, mapped compatible source
-classes to the D00/D10/D20/D40 evaluation taxonomy, generated evaluation and
-audit facts, converted the result to deterministic JSON, and removed private
-local paths and checkpoint paths from the public copy.
-
-Files carrying this attribution:
-
-- `evidence/retained/poland/baseline-report.json`
-- `evidence/retained/poland/calibrated-report.json`
-- `evidence/retained/poland/split-manifest.json`
-- `examples/detector-neutral/poland-retained-evidence.json`
-
-## Pavdistress
+### Pavdistress
 
 - Title: Pavdistress: A Dataset of Selected Images for the Detection and
   Recognition of Asphalt Pavement Distress Using Deep Learning
@@ -40,41 +26,71 @@ Files carrying this attribution:
 - Contributor: Omar El Ogri (data manager)
 - Institution: Mohamed I University
 - Version: v1
-- Published: 10 January 2026
 - DOI: `10.5281/zenodo.18208073`
 - Source: <https://zenodo.org/records/18208073>
 - Source licence: Creative Commons Attribution 4.0 International
-- Licence text: <https://creativecommons.org/licenses/by/4.0/>
 
-RoadPatch distributes no Pavdistress source images or annotations. The public
-candidate includes derived Morocco JSON reports and manifests containing
-dataset identifiers, selected filenames or group identifiers, hashes, class
-mapping, split assignments, metrics, and audit facts.
+The public wrapper and frozen Scope-A candidate distribute no CoCGRCDD or
+Pavdistress source images or annotations. Scope A contains derived reports,
+manifests, metrics, identifiers, hashes, mappings, and audit facts with the
+attribution and modification details recorded in its own notices.
 
-Changes: RoadPatch selected and grouped records, retained edge-crack and
-road-marking examples as negative context, mapped compatible source classes to
-the D00/D10/D40 evaluation taxonomy, generated evaluation and audit facts,
-converted the result to deterministic JSON, and removed private local paths
-and checkpoint paths from the public copy.
+Apache-2.0 applies only to RoadPatch expression and code owned or controlled by
+Nobody Is Limited. It does not remove or replace the dataset attribution and
+licence obligations.
 
-Files carrying this attribution:
+## NVIDIA references
 
-- `evidence/retained/morocco/baseline-report.json`
-- `evidence/retained/morocco/calibrated-report.json`
-- `evidence/retained/morocco/calibration-manifest.json`
-- `evidence/retained/morocco/holdout-manifest.json`
-- `examples/detector-neutral/morocco-retained-evidence.json`
+The frozen Scope-A starter records a proposed NVIDIA TAO RT-DETR candidate:
 
-## Explicitly not included
+- NGC model: `nvidia/tao/rtdetr_2d_warehouse`
+- Version: `trainable_rn50_v1.0.2`
+- Expected weight: `rtdetr_warehouse_v1.0.2.pth`
+- Governing checkpoint terms recorded by the model card: NVIDIA Open Model
+  License
+- Model-card source:
+  <https://catalog.ngc.nvidia.com/orgs/nvidia/tao/models/rtdetr_2d_warehouse/-/version-history>
 
-The public candidate does not distribute:
+The weight is not redistributed and was not downloaded or executed in the
+public candidate. It is warehouse-domain, not a current road-damage result.
+Road-domain suitability, technical compatibility, event eligibility, and all
+applicable terms remain gates for any future experiment.
 
-- Ultralytics source code or documentation;
-- YOLO pretrained or fine-tuned weights;
-- Ultralytics-dependent training or evaluation scripts;
-- RDD2022, Italy Road Damage Dataset, CoCGRCDD, or Pavdistress source images
-  or annotations;
-- virtual environments or downloaded third-party packages.
+NVIDIA TAO Toolkit, CUDA, cuDNN, TensorRT, NVIDIA documentation, and related
+packages or services retain their own licences and terms. They are referenced
+but not redistributed by the wrapper.
 
-References to an excluded component, dataset, model, or earlier experiment do
-not place that material under the RoadPatch Apache-2.0 licence.
+## Research and public-sector references
+
+The README links to research papers and public-sector publications as factual
+sources. Links, titles, quoted facts, standards, and organisation names remain
+subject to their original publishers' rights.
+
+These references do not imply endorsement, partnership, approval, customer
+validation or sponsorship by any cited organisation.
+
+## Infographic
+
+`assets/roadpatch-project-overview.png` was generated specifically for
+RoadPatch using an AI image-generation tool. No third-party icon pack,
+template, or supplied visual asset was intentionally used.
+
+The image is included under Apache-2.0 only to the extent that applicable
+rights are owned or controlled by Nobody Is Limited. No claim is made about
+complete knowledge of the image-generation model's training sources.
+
+## Explicit exclusions
+
+The public wrapper does not distribute:
+
+- CoCGRCDD, Pavdistress, RDD2022, or Italy Road Damage Dataset source images or
+  annotations;
+- Ultralytics source code, documentation, or packages;
+- YOLO, NVIDIA, or fine-tuned model weights;
+- `.pt`, `.pth`, `.onnx`, TensorRT engine, or plan files;
+- CUDA, cuDNN, TensorRT, TAO Toolkit, or other downloaded third-party packages;
+- internal research repositories, raw test images, or private operational
+  records.
+
+References to excluded material do not place it under the RoadPatch
+Apache-2.0 licence.

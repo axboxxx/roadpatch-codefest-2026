@@ -1,21 +1,33 @@
-# Cross-Environment Reproducibility
+# RoadPatch Scope-A Cross-Environment Reproducibility
 
-The exact frozen Scope-A release archive was replayed in a separate cloud execution environment.
+This record applies only to the exact frozen Scope-A release. It does not
+verify the mutable top-level wrapper, any NVIDIA runtime, or general platform
+support.
 
-## Tested artifact
+## Exact tested artifact
 
+- Verified release:
+  <https://github.com/axboxxx/roadpatch-codefest-2026/releases/tag/scope-a-v0.1>
+- Archive: `RoadPatch-public-candidate-clean.zip`
 - Archive size: `305415` bytes
-- Archive SHA-256: `de52cd619e3f8f072920f542c04c615912242db24e54beba1bf7779cd52cb945`
-- Decision Card SHA-256: `051a597ac6e0c7ed0ec5a3fda4e08b1415ea10136c4935b8501c33383d31c9f3`
+- Archive SHA-256:
+  `de52cd619e3f8f072920f542c04c615912242db24e54beba1bf7779cd52cb945`
+- Generated Decision Card output SHA-256:
+  `051a597ac6e0c7ed0ec5a3fda4e08b1415ea10136c4935b8501c33383d31c9f3`
 
-The sibling checksum manifest contains 45 entries:
+The generated output is one JSON file,
+`artifacts/public-release/decision-cards.json`, containing Poland and Morocco
+cards. The byte-identity statement applies to that whole file; it does not mean
+that the two locality cards contain identical values.
+
+The sibling checksum manifest has 45 entries:
 
 - 44 authorised Scope-A files;
-- `PUBLIC_RELEASE_LOCK.json`.
+- `PUBLIC_RELEASE_LOCK.json`, which records those 44 files.
 
-The verifier reports 44 locked files because the lock file describes the authorised set rather than being a member of that set.
+The verifier therefore reports 44 locked files.
 
-## Environment
+## Recorded Ubuntu environment
 
 - Ubuntu 24.04.3 LTS
 - Linux x86_64
@@ -25,40 +37,63 @@ The verifier reports 44 locked files because the lock file describes the authori
 - 14.0 GiB RAM cgroup limit
 - CPU-only; no NVIDIA GPU
 
+The earlier matching run used macOS on Apple ARM. These are two recorded
+environments, not a general cross-platform support claim.
+
 ## Result
 
-Verdict: PASS WITH DOCUMENTATION DEVIATION
+**Verdict: PASS WITH DOCUMENTATION DEVIATION**
 
 - Archive size and SHA-256 matched.
 - All 45 checksum-manifest entries matched.
 - Public verifier: PASS twice.
 - Locked files: 44.
-- Unit tests: 56/56 PASS.
-- Decision Card: byte-identical across two cloud runs.
-- Decision Card SHA matched the prior macOS ARM result.
+- Public tests: 56/56 PASS.
+- Generated Decision Card output: byte-identical across the recorded Ubuntu
+  and macOS environments.
 - Relative links and case-sensitive paths passed.
 - C.UTF-8 and explicit C locale tests passed.
 
-## Deviations
+## Documentation deviation
 
-Standard Python execution generated disposable `__pycache__` directories and `.pyc` files.
+Standard Python execution generated disposable `__pycache__` directories and
+`.pyc` files. No source file, lock, manifest, retained report, or generated
+Decision Card output was modified.
 
-No source file, lock, manifest or retained evidence artifact was modified.
+Set `PYTHONDONTWRITEBYTECODE=1` or use a fresh extraction when a pollution-free
+workspace is required.
 
-The prepared NVIDIA pack contains `/workspace/roadpatch` checkout assumptions.
-
-That pack was not executed and no GPU result is claimed.
+The NVIDIA commands contain `/workspace/roadpatch` checkout assumptions. Those
+paths are proposed environment placeholders. The NVIDIA pack was not executed
+in this CPU-only replay.
 
 ## Claim boundary
 
-This result demonstrates reproduction of this exact frozen archive in this exact Ubuntu 24.04.3 x86_64 Docker environment.
+This result demonstrates reproduction of this exact frozen archive in the
+recorded Ubuntu environment and a byte match with the recorded macOS output.
 
-It does not establish:
+**It is artifact-bound evidence, not truth-bound evidence.**
 
-- general Linux support;
-- GPU support;
-- production deployment;
-- model accuracy;
-- customer validation;
-- procurement suitability;
-- general cross-platform determinism.
+The checks cover shipped reports, manifests, declared taxonomy, declared
+overlap, extracted metrics, file identities, and deterministic output. They do
+not independently:
+
+- re-hash source images that are not distributed;
+- verify raw-image or annotation correctness;
+- rerun the original image inference;
+- establish that the original evaluator or report producer was truthful;
+- validate model accuracy;
+- establish general Linux, GPU, or cross-platform support;
+- establish production, customer, procurement, deployment, or safety
+  suitability.
+
+## NVIDIA status
+
+No NVIDIA GPU, CUDA, cuDNN, TensorRT, training, inference, speedup, scaling, or
+cost result was produced by this verification.
+
+The frozen Scope-A candidate contains only a technical-smoke starter: a
+recorded candidate-model specification, an unexecuted configuration, a starter
+export script covered by synthetic tests, proposed commands, and a defined
+output contract. See
+[`scope-a/nvidia/README.md`](scope-a/nvidia/README.md).

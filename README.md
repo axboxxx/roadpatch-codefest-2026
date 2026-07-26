@@ -1,178 +1,193 @@
 # RoadPatch
 
-**A replayable evidence gate for deciding whether a computer-vision claim deserves a larger local test.**
+**Test locally before you scale.**
 
-![RoadPatch overview: a reproducible evidence gate for road-damage model claims](./assets/roadpatch-project-overview.png)
+RoadPatch is a replayable evidence gate for locality-sensitive computer-vision
+claims. It is designed to help a public-sector evaluator or road-inspection
+supplier ask whether preserved evidence supports a larger local replication
+study. It does not approve deployment, procurement, safety, or road-repair
+priorities.
 
-## The problem
+![RoadPatch overview: current evidence gate, Codefest experiment, and conditional future](./assets/roadpatch-project-overview.png)
 
-A model may perform well in one country, dataset or operating condition.
+*The `CODEFEST` band describes proposed work, not a completed GPU result.*
 
-A public authority still has to decide whether that evidence is relevant locally.
+## The decision
 
-Headline accuracy is not enough.
+A model that performs well in one country may behave differently on other
+roads, weather, cameras, labels, or operating conditions. A reviewer therefore
+needs more than a headline score.
 
-Reviewers need to know:
+RoadPatch asks:
 
-- what was tested;
-- where the data came from;
-- which rules were applied;
-- what remains uncertain;
-- what should be tested next.
+> **Does this preserved evidence support a larger local replication study?**
 
-## What RoadPatch does
+It treats the claim as an evidence package, applies pinned rules, and emits
+non-authoritative Decision Card output. A named human evaluator retains every
+decision about funding, procurement, deployment, safety, and operations.
 
-RoadPatch treats model claims as evidence packages that must be inspected.
+A practical human reading of the three states is:
 
-It applies pinned evidence and decision rules.
+- `EVIDENCE_INVALID_OR_INSUFFICIENT` — correct the evidence package before
+  interpreting it;
+- `NO_MEASURED_LOCAL_UPLIFT_IN_THIS_RUN` — this evidence does not support
+  advancing the transfer claim;
+- `MEASURED_LOCAL_UPLIFT_REPLICATION_REQUIRED` — this evidence supports
+  considering a replicated local study.
 
-It then produces a reviewable, non-authoritative Decision Card.
+## What is built now
 
-The Decision Card does not approve deployment.
+The frozen Scope-A release replays retained Poland and Morocco evidence. It:
 
-It answers a narrower question:
+- binds shipped reports and manifests by SHA-256;
+- extracts aggregate mAP50 and available D40 AP50;
+- checks declared taxonomy compatibility;
+- recomputes declared byte and source-group overlap from shipped JSON;
+- records limitations and keeps `deployment_authority: false`;
+- generates one JSON output file containing Poland and Morocco cards.
 
-**Does the preserved evidence justify a larger local replication study?**
+The exact 305,415-byte archive has 44 authorised locked files. Its sibling
+checksum manifest has 45 entries because it also includes
+`PUBLIC_RELEASE_LOCK.json`.
 
-## Current proof
-
-The frozen Scope-A release includes:
-
-- explicit evidence and decision rules;
-- two retained regional cases;
-- a deterministic Decision Card for the frozen inputs;
-- a 44-file public verifier;
-- 56 unit tests;
-- a clean public release inventory;
-- a prepared NVIDIA experiment path.
-
-The exact 305,415-byte release archive was replayed in a separate Ubuntu 24.04.3 x86_64 Docker environment with CPython 3.12.13.
-
-The public verifier passed twice.
-
-All 56 tests passed.
-
-The resulting Decision Card was byte-identical to the prior macOS ARM result.
-
-Decision Card SHA-256:
+The public verifier passed twice and all 56 tests passed in an Ubuntu 24.04.3
+x86_64 Docker environment. The generated Decision Card output matched
+byte-for-byte with the prior macOS Apple ARM result.
 
 ```text
+Decision Card output SHA-256:
 051a597ac6e0c7ed0ec5a3fda4e08b1415ea10136c4935b8501c33383d31c9f3
-```
 
 Release archive SHA-256:
-
-```text
 de52cd619e3f8f072920f542c04c615912242db24e54beba1bf7779cd52cb945
 ```
 
-## What Scope A does not do
+## The load-bearing boundary
 
-Scope A runs no model inference.
+**This is artifact-bound evidence, not truth-bound evidence.**
 
-It does not train or fine-tune a model.
+RoadPatch checks what the shipped reports and manifests support. It does not
+independently recompute model accuracy from raw images or predictions, prove
+that labels are correct, or establish that the original evaluator and report
+producer were truthful.
 
-It does not choose a supplier.
+The value is a fixed, inspectable way to challenge what the shipped artifacts
+say was tested, where the declared evidence came from, whether the declared
+split is internally consistent, and what that evidence does—and does not—
+justify next.
 
-It does not approve procurement.
+## Why the problem is credible
 
-It does not certify safety or deployment.
+Only three external findings are used to frame the opportunity:
 
-It does not prioritise road repairs.
+1. Research benchmarks show that computer-vision performance can change across
+   geography and operating conditions.
+2. Among 67 responding English councils that were paying external AI suppliers
+   or procuring AI tools, 58% rated understanding how to evaluate solutions as
+   a great or moderate barrier. The LGA cautions that the survey is a snapshot
+   of respondents, not representative of all English councils. This is context,
+   not RoadPatch customer validation.
+3. England's PAS 2161 regime is an adjacent example of representative trials,
+   defined accuracy and repeatability criteria, and a formal approval process.
+   It may also be a substitute; it does not validate RoadPatch or prove demand
+   for another layer.
 
-The current proof is an artifact-bound evidence gate.
+## What exists for NVIDIA today
 
-## Codefest target
+The repository contains a bounded NVIDIA TAO RT-DETR technical-smoke starter:
 
-During Codefest, the team aims to run the prepared NVIDIA TAO RT-DETR evaluation path on a real NVIDIA GPU.
+- a recorded candidate-model specification;
+- an unexecuted one-GPU smoke configuration;
+- a starter export script covered by synthetic tests;
+- proposed export, checksum, train, and evaluate commands;
+- a defined RoadPatch output contract.
 
-The experiment will preserve:
+It does **not** contain a downloaded or selected road-damage checkpoint, a real
+source-image export, a GPU run, a tested TAO-output adapter, or an end-to-end
+GPU-to-Decision-Card path.
 
-- model identity;
-- data and holdout identity;
-- configuration;
-- GPU and software environment;
-- logs;
-- predictions;
-- evaluation metrics;
-- validation results.
+## Codefest experiment
 
-RoadPatch will pass those preserved outputs through the same evidence gate.
+If selected, the team aims to use NVIDIA GPU infrastructure and mentor support
+to:
 
-Success means another reviewer can see exactly what ran, challenge the evidence and decide whether a larger local study is justified.
+1. select and licence-check one technically compatible open road-damage model;
+2. record model, data, holdout, configuration, GPU, and software identities;
+3. run a bounded evaluation and preserve logs, predictions, and metrics;
+4. observe the real TAO output schema and implement the missing adapter;
+5. test repeated runs under declared output and metric tolerances;
+6. pass the resulting evidence through the same non-authoritative gate.
 
-## Why NVIDIA
+The proposed Codefest experiment is intended to fail closed. It would stop if
+provenance, split, taxonomy, checkpoint, event eligibility, toolkit, or dataset
+terms failed review. If no suitable licence-cleared and technically compatible
+road-damage model can be selected, RoadPatch will make no road-damage
+performance claim. A plumbing-only smoke test may still be recorded explicitly
+as such.
 
-NVIDIA infrastructure provides the missing execution layer.
+No GPU speedup, accuracy improvement, training time, cost saving, TensorRT
+result, multi-node result, or customer outcome is claimed today.
 
-TAO RT-DETR offers a credible path from a prepared model configuration to real GPU evaluation.
+## Why this team
 
-The value is not only that a model runs.
+RoadPatch combines senior commercial and product judgement, AI/GPU and data
+platform architecture, and public-sector, telecom, and cybersecurity
+evaluation. The current artifact should not be read as a joint three-person
+build; the complementary roles describe how the team aims to complete and
+challenge the proposed Codefest experiment. See [`TEAM.md`](TEAM.md).
 
-The value is that the complete path from model execution to evidence review can be preserved and inspected.
+## Longer-term hypothesis
 
-## Longer-term direction
+If the Codefest experiment validates the approach, RoadPatch could evolve into
+a portable evidence protocol for locality-sensitive model claims across
+suppliers, regions, and operating conditions. Possible future uses include
+normalising supplier evidence and preserving provenance between model
+documentation and a larger assurance process.
 
-RoadPatch starts with road-damage computer vision.
-
-The longer-term opportunity is a portable evidence protocol for location-sensitive AI.
-
-Possible future users include:
-
-- suppliers preparing evidence for buyers;
-- public authorities reviewing external claims;
-- engineering and assurance teams comparing model evidence.
-
-Possible future development includes:
-
-- multi-run comparison;
-- multi-region comparison;
-- support for more than one detector;
-- a common evidence package across suppliers.
-
-These are future hypotheses, not current product claims.
-
-RoadPatch is not intended to replace formal standards, engineering judgement or public procurement controls.
+There is no customer, buyer, paid pilot, or confirmed institutional partner
+today. RoadPatch is not another road-inspection platform and is not intended to
+replace PAS 2161, engineering judgement, formal approval, or procurement
+controls.
 
 ## Reproduce the frozen release
 
-From the extracted Scope-A release:
+From the repository root:
 
 ```sh
+cd scope-a
+python3 tools/verify_public_release.py .
 python3 tools/verify_public_release.py .
 python3 -m roadpatch_core retained --locality all
 python3 -m unittest discover -s tests
 ```
 
-Standard Python execution may create disposable `__pycache__` directories and `.pyc` files.
+Standard Python execution may create disposable `__pycache__` directories and
+`.pyc` files. Set `PYTHONDONTWRITEBYTECODE=1` or use a fresh extraction for a
+cleaner workspace.
 
-Use `PYTHONDONTWRITEBYTECODE=1` for a cleaner workspace, or reproduce from a fresh extraction.
+The NVIDIA commands contain `/workspace/roadpatch` placeholders. They were not
+exercised in the CPU-only Scope-A replay.
 
-The prepared NVIDIA pack contains `/workspace/roadpatch` checkout assumptions.
+## Release and licence boundary
 
-Those paths are environment-specific placeholders for the future GPU experiment and were not exercised in the CPU-only Scope-A replay.
+- [`scope-a/`](scope-a/) contains the frozen, inspectable candidate and is
+  governed by its own release inventory.
+- [`release/`](release/) contains the exact tested ZIP and checksum manifest.
+- [`VERIFICATION.md`](VERIFICATION.md) records the bounded Ubuntu replay.
+- [`PUBLIC_RELEASE_INVENTORY.md`](PUBLIC_RELEASE_INVENTORY.md) classifies the
+  top-level wrapper; it is not the Scope-A locked-file allowlist.
+- Apache-2.0 applies only to RoadPatch works owned or controlled by Nobody Is
+  Limited and identified by the applicable inventory. Dataset, model, toolkit,
+  and other third-party rights remain separate.
 
-## Release structure
+Verified release:
+<https://github.com/axboxxx/roadpatch-codefest-2026/releases/tag/scope-a-v0.1>
 
-```text
-scope-a/       Frozen, inspectable Scope-A source and artifacts
-release/       Exact tested archive and checksum manifest
-TEAM.md        Team background and expected Codefest roles
-VERIFICATION.md Cross-environment replay record
-LICENSE        RoadPatch application-code licence
-THIRD_PARTY_NOTICES.md Third-party model, data and tool notices
-```
+## Primary sources
 
-## Licence boundary
-
-RoadPatch application code is released under its stated repository licence.
-
-Third-party models, datasets and tools remain under their own terms.
-
-No RoadPatch licence statement overrides a third-party licence.
-
-## Team
-
-RoadPatch combines operating judgement, AI and GPU architecture, and public-sector security expertise.
-
-See [`TEAM.md`](TEAM.md).
+- [WILDS: A Benchmark of in-the-Wild Distribution Shifts](https://arxiv.org/abs/2012.07421)
+- [GeoNet: Benchmarking Unsupervised Adaptation Across Geographies](https://openaccess.thecvf.com/content/CVPR2023/html/Kalluri_GeoNet_Benchmarking_Unsupervised_Adaptation_Across_Geographies_CVPR_2023_paper.html)
+- [LGA State of the Sector: Artificial Intelligence — 2025 update](https://www.local.gov.uk/publications/state-sector-artificial-intelligence)
+- [DfT road-condition monitoring standard — PAS 2161](https://www.gov.uk/government/publications/road-condition-monitoring-standard-pas-2161)
+- [RoadPatch team](TEAM.md)
+- [Third-party notices](THIRD_PARTY_NOTICES.md)
